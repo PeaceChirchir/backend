@@ -1,0 +1,22 @@
+
+{% extends 'MyAPP/base.html' %}
+<body>
+     {% block content %}
+    <h1>Update Student Details</h1>
+    <form method="post" action="">
+        {% csrf_token %}
+        <label for="first-name">firstName</label>
+        <input type="text" name="fname" value="{{stud.firstName}}"> <br>
+        <label for="second-name">secondName</label>
+        <input type="text" name="sname" value="{{stud.secondName}}"><br>
+        <label for="email">email</label>
+        <input type="email" name="email" value="{{stud.email}}"><br>
+        <label for="regNo">regNo</label>
+        <input type="text" name="regNo" value="{{stud.regNo}}"><br>
+        <label for="age">age</label>
+        <input type="number" name="age" value="{{stud.age}}"><br>
+        <button type="submit">Submit</button>
+    </form>
+   {% endblock %}  
+</body>
+</html>

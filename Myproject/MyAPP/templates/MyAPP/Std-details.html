@@ -1,0 +1,31 @@
+
+
+
+  
+{% extends 'MyAPP/base.html' %}
+<body>
+  {% block content %}
+    <table>
+  <thead>STUDENT DETAILS</thead> 
+  <tr>
+    <th>firstName</th>
+    <th>secondName</th>
+    <th>email</th>
+    <th>regNo</th>
+    <th>age</th>
+  </tr> 
+  {% for data in Std_data %}
+  <tr>
+    <td>{{data.firstName}}</td>
+    <td>{{data.secondName}}</td>
+    <td>{{data.email}}</td>
+    <td>{{data.regNo}}</td>
+    <td>{{data.age}}</td>
+    <td><a href="{% url 'updatestd' data.pk %}">Update</a></td>
+     <td><a href="{% url 'deletestd' data.pk %}">Delete</a></td>
+  </tr>
+    {% endfor %}
+  </table>
+   {% endblock %}
+</body>
+</html>

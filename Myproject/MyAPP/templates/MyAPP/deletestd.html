@@ -1,0 +1,14 @@
+
+{% extends 'MyAPP/base.html' %}
+
+<body>
+    {% block content %}
+   <form method="post" action="">
+        {% csrf_token %} 
+        <h1>Are you sure you want to delete{{del_std.fname}}? </h1>
+        <a href="{% url 'fetch-std' %}">Cancel</a>
+        <button type="submit">Submit</button>
+   </form>
+ {% endblock %}
+</body>
+</html>

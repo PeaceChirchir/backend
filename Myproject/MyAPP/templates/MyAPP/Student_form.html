@@ -1,0 +1,20 @@
+
+{% extends 'MyAPP/base.html' %}
+<body>
+    {% block content %}
+    <form  action="" method="post">
+        {% csrf_token %}
+        <label for="first-name">firstName</label>
+        <input type="text" name="fname" required> <br>
+        <label for="second-name">secondName</label>
+        <input type="text" name="sname" required><br>
+        <label for="email">email</label>
+        <input type="email" name="email" required><br>
+        <label for="regNo">regNo</label>
+        <input type="text" name="regNo" required><br>
+        <label for="age">age</label>
+        <input type="number" name="age" required><br>
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}
+</body>
