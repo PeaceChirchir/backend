@@ -5,6 +5,7 @@ from .models import *
 from django.contrib.auth.models import User
 from .forms import CustomUser,StudentForm
 from django.contrib.auth import authenticate,login,logout
+from .models import Person
 # Create your views here.
 
 def Home(request):
@@ -88,4 +89,14 @@ def login_view(request):
         return render (request,'MyAPP/login.html')
 def logout_view(request):
     logout(request)
-    return redirect('signin')
+    return redirect('signin') 
+def CreatePerson(request):
+    if request.method=='POST':
+        name=request.POST.get('name')
+        photo=request.FILES.get('photo')
+        cv=request.FILES.get('cv')
+        person=Person(name=name,profile_pic=photo,cv=cv)
+        person.save()
+        return redirect('home')
+    return render(request,'MyAPP/media.html')
+
